@@ -2,7 +2,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ProductCard } from "@/components/cards/ProductCard";
 import { getCategoryHref } from "@/lib/data/categories";
-import { getProduct } from "@/lib/data/products";
+import { categoryImages, getProduct } from "@/lib/data/products";
 import type { Solution } from "@/lib/types";
 
 export function SolutionPageTemplate({ solution }: { solution: Solution }) {
@@ -50,7 +50,7 @@ export function SolutionPageTemplate({ solution }: { solution: Solution }) {
                       name={product.name}
                       series={product.series}
                       excerpt={product.excerpt}
-                      image={product.image}
+                      image={categoryImages[product.category] ?? product.image}
                     />
                   ) : null,
                 )}

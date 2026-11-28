@@ -169,7 +169,7 @@ export function ProductCatalog({
               name={item.name}
               series={item.series}
               excerpt={item.excerpt}
-              image={item.image}
+              image={categoryImages[item.category] ?? item.image}
             />
           ))}
         </div>

@@ -21,7 +21,7 @@ export function ProductCard({
           src={image}
           alt={`${name} ${series}`}
           fill
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className="object-contain p-4"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
       </div>
