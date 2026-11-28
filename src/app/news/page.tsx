@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Newspaper } from "lucide-react";
-import { events, formatEventPeriod, formatShortDate } from "@/lib/data/events";
+import { events, eventsPerPage, formatEventPeriod, formatShortDate } from "@/lib/data/events";
 
 export const metadata: Metadata = {
   title: "News | Eventos",
@@ -10,7 +10,16 @@ export const metadata: Metadata = {
     "Acompanhe as participações da MAGRAL em feiras e eventos especializados dos setores hidráulico e pneumático.",
 };
 
-export default function NewsPage() {
+type Props = { searchParams: Promise<{ pagina?: string }> };
+
+export default async function NewsPage({ searchParams }: Props) {
+  const { pagina } = await searchParams;
+  const totalPages = Math.max(1, Math.ceil(events.length / eventsPerPage));
+  const requested = Number.parseInt(pagina ?? "1", 10);
+  const page = Number.isFinite(requested) ? Math.min(Math.max(requested, 1), totalPages) : 1;
+  const cards = events.slice((page - 1) * eventsPerPage, page * eventsPerPage);
+  const pageHref = (target: number) => (target === 1 ? "/news" : `/news?pagina=${target}`);
+
   return (
     <section className="bg-white py-14">
       <div className="container-site">
@@ -55,17 +64,18 @@ export default function NewsPage() {
         </div>
 
         <div className="mt-14 grid gap-10 sm:grid-cols-2">
-          {events.map((event) => (
+          {cards.map((event) => (
             <Link key={event.slug} href={`/news/${event.slug}`} className="group block text-center">
               <div className="rounded-sm bg-white p-2 shadow-card ring-1 ring-line transition group-hover:shadow-lg">
-                <Image
-                  src={event.cover.src}
-                  alt={event.cover.alt}
-                  width={event.cover.width}
-                  height={event.cover.height}
-                  className="h-auto w-full"
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                />
+                <div className="relative aspect-[576/304] w-full overflow-hidden bg-mist">
+                  <Image
+                    src={event.cover.src}
+                    alt={event.cover.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                  />
+                </div>
               </div>
               <p className="mt-4 text-sm font-semibold text-navy group-hover:text-accent">
                 {formatShortDate(event.startDate)} - {event.name}
@@ -74,6 +84,28 @@ export default function NewsPage() {
             </Link>
           ))}
         </div>
+
+        {totalPages > 1 ? (
+          <nav aria-label="Paginação" className="mt-12 flex items-center justify-center gap-2 text-sm">
+            {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
+              <Link
+                key={number}
+                href={pageHref(number)}
+                aria-current={number === page ? "page" : undefined}
+                className={`inline-flex h-9 min-w-9 items-center justify-center rounded px-3 font-semibold transition ${
+                  number === page ? "bg-navy text-white" : "text-navy hover:bg-mist"
+                }`}
+              >
+                {number}
+              </Link>
+            ))}
+            {page < totalPages ? (
+              <Link href={pageHref(page + 1)} className="ml-2 font-semibold uppercase tracking-wide text-navy hover:text-accent">
+                Próxima →
+              </Link>
+            ) : null}
+          </nav>
+        ) : null}
       </div>
     </section>
   );

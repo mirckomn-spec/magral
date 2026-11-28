@@ -78,6 +78,41 @@ export default async function NewsEventPage({ params }: Props) {
             </aside>
           </div>
 
+          {event.links?.length ? (
+            <ul className="mt-8 space-y-2">
+              {event.links.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-accent hover:text-accent-dark"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {event.video ? (
+            <section className="mt-14" aria-labelledby="video">
+              <h2 id="video" className="text-2xl font-semibold text-navy">
+                Vídeo
+              </h2>
+              <div className="mt-5 flex max-w-3xl justify-center overflow-hidden rounded-xl bg-navy">
+                <video
+                  className="max-h-[420px] w-auto max-w-full"
+                  controls
+                  preload="metadata"
+                  playsInline
+                  src={event.video.src}
+                  aria-label={event.video.title}
+                />
+              </div>
+            </section>
+          ) : null}
+
           {event.photos.length ? (
             <section className="mt-14" aria-labelledby="fotos">
               <h2 id="fotos" className="text-2xl font-semibold text-navy">

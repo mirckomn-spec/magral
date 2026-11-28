@@ -21,6 +21,10 @@ export type EventItem = {
   cover: EventPhoto;
   /** Fotos do evento. */
   photos: EventPhoto[];
+  /** Vídeo do evento, quando houver. */
+  video?: { src: string; title: string };
+  /** Links externos, como credenciamento. */
+  links?: { label: string; href: string }[];
   body: string[];
 };
 
@@ -162,7 +166,126 @@ export const events: EventItem[] = [
       "As oportunidades desse mercado foram apresentadas em palestras, painéis de discussão, arena de inovação e rodadas de negócios, em um ambiente ideal para networking, que atraiu os principais protagonistas e investidores do setor. O SP Offshore tratou de temas centrais como segurança, desafios logísticos, inovação, tecnologia e sustentabilidade.",
     ],
   },
+  {
+    slug: "feimec-2024",
+    name: "FEIMEC 2024",
+    startDate: "2024-05-07",
+    endDate: "2024-05-11",
+    location: "São Paulo Expo — São Paulo/SP",
+    stand: "H-80",
+    tagline: "Feira Internacional de Máquinas e Equipamentos",
+    cover: {
+      src: "/news/feimec-2024.png",
+      alt: "FEIMEC 2024 — Feira Internacional de Máquinas e Equipamentos, de 7 a 11 de maio",
+      width: 576,
+      height: 304,
+    },
+    photos: [
+      {
+        src: "/news/feimec-2024-painel.png",
+        alt: "Painel de abertura da FEIMEC 2024, de 7 a 11 de maio",
+        width: 430,
+        height: 200,
+      },
+    ],
+    video: {
+      src: "/news/feimec-2024.mp4",
+      title: "Vídeo da FEIMEC 2024",
+    },
+    links: [
+      {
+        label: "Credenciamento FEIMEC",
+        href: "https://www.feimec.com.br/pt/credenciamento.html",
+      },
+    ],
+    body: [
+      "A Feira Internacional de Máquinas e Equipamentos é o principal evento do setor. A edição de 2024 aconteceu de 7 a 11 de maio, no São Paulo Expo. Com tendências e tecnologia para a indústria, a FEIMEC reuniu a cadeia industrial em um só lugar.",
+      "Além do showroom com equipamentos de última geração, a feira promoveu o Circuito Experience, uma oportunidade de testar e operar as máquinas de transporte interno de cargas.",
+      "O credenciamento pode ser feito no site da feira.",
+    ],
+  },
+  {
+    slug: "expomafe-2023",
+    name: "EXPOMAFE 2023",
+    startDate: "2023-05-09",
+    endDate: "2023-05-13",
+    location: "São Paulo Expo — Rod. dos Imigrantes, km 1,5",
+    stand: "L014",
+    tagline: "A maior e mais completa feira do setor na América Latina",
+    cover: {
+      src: "/news/expomafe-2023.png",
+      alt: "EXPOMAFE — Feira Internacional de Máquinas-Ferramenta e Automação Industrial",
+      width: 576,
+      height: 304,
+    },
+    photos: [],
+    body: [
+      "A maior e mais completa feira do setor na América Latina foi um sucesso. Ela reúne tecnologias inovadoras e os principais lançamentos para os profissionais da indústria.",
+      "A EXPOMAFE é uma iniciativa da Associação Brasileira da Indústria de Máquinas e Equipamentos (ABIMAQ). Apresentou os avanços tecnológicos mais recentes e as principais tendências globais dos segmentos da cadeia produtiva do metal.",
+      "A terceira edição foi realizada de 9 a 13 de maio de 2023, no São Paulo Expo, na Rodovia dos Imigrantes, km 1,5, descrito como o pavilhão de exposições mais moderno da América Latina. Foi palco de tecnologia apresentada em primeira mão por mais de 900 marcas nacionais e internacionais de toda a cadeia produtiva da indústria.",
+    ],
+  },
+  {
+    slug: "rio-oil-gas-2018",
+    name: "RIO OIL & GÁS",
+    startDate: "2018-10-24",
+    endDate: "2018-10-28",
+    location: "Riocentro — Rio de Janeiro/RJ",
+    stand: "I42",
+    tagline: "19ª edição, a Rio Oil & Gas",
+    cover: {
+      src: "/news/rio-oil-gas-2018.png",
+      alt: "Rio Oil & Gas 2018 — Expo and Conference, no Rio de Janeiro",
+      width: 698,
+      height: 383,
+    },
+    photos: [
+      {
+        src: "/news/rio-oil-gas-2018-estande.png",
+        alt: "Estande da MAGRAL na Rio Oil & Gas",
+        width: 430,
+        height: 200,
+      },
+    ],
+    links: [{ label: "Site da Rio Oil & Gas", href: "https://www.riooilgas.com.br/" }],
+    body: [
+      "Na 19ª edição, a Rio Oil & Gas recebeu mais de 42 mil visitantes. Eles acompanharam cerca de 1.000 apresentações em sessões, fóruns e arenas, e visitaram os estandes de 480 marcas expositoras, que geraram negócios e investimentos futuros.",
+      "As novidades desta edição, como eventos paralelos que trouxeram novos públicos e a expansão do congresso para assuntos transversais, foram bem recebidas.",
+      "O clima no evento foi de crescimento, evolução e dinamismo. A retomada do setor apareceu em cada detalhe.",
+      "Para o futuro, a estimativa apresentada foi uma produção de óleo e gás de 6,4 milhões de barris de petróleo por dia em 2030, mais que o dobro do patamar da época. Também se estimou a criação de mais 400 mil empregos e uma arrecadação, em todas as esferas da federação, de mais de 160 bilhões de reais ao ano, destinada a ações de bem-estar da população.",
+      "A organização agradeceu a quem fez desta uma edição memorável e convidou o público para a 20ª edição, em 2020.",
+    ],
+  },
+  {
+    slug: "feira-mecanica-2016",
+    name: "31ª Feira Internacional da Mecânica – 2016",
+    startDate: "2016-05-17",
+    endDate: "2016-05-21",
+    location: "Centro de Exposições do Anhembi — São Paulo/SP",
+    tagline: "A MAGRAL marcou presença em mais uma feira…",
+    cover: {
+      src: "/news/feira-mecanica-2016.png",
+      alt: "Estande da MAGRAL na 31ª Feira Internacional da Mecânica, em 2016",
+      width: 770,
+      height: 578,
+    },
+    photos: [
+      {
+        src: "/news/feira-mecanica-2016-estande.png",
+        alt: "Estande da MAGRAL na 31ª Feira Internacional da Mecânica, com as divisões Motion Control e Fluid Control",
+        width: 430,
+        height: 200,
+      },
+    ],
+    body: [
+      "De 17 a 21 de maio de 2016, o Centro de Exposições do Anhembi, em São Paulo, recebeu a 31ª Feira Internacional da Mecânica. A MAGRAL marcou presença com estande das divisões Motion Control e Fluid Control.",
+      "A feira apresentou máquinas industriais, equipamentos e matéria-prima, reunindo as principais empresas do setor e compradores em busca de lançamentos, tecnologia e negócios. Cerca de 2.100 marcas participaram, com foco na inovação e na produtividade que a Indústria 4.0 pode proporcionar.",
+      "Nos cinco dias, cerca de 76.500 pessoas circularam pelo pavilhão, entre elas mais de 1.100 compradores internacionais de 71 países. Mais de 40 mil compradores visitaram a feira e, pela primeira vez, receberam recomendações personalizadas de produtos e empresas pelo aplicativo e pelo site da Mecânica.",
+    ],
+  },
 ].sort((a, b) => b.startDate.localeCompare(a.startDate));
+
+export const eventsPerPage = 4;
 
 export function getEvent(slug: string) {
   return events.find((item) => item.slug === slug);
