@@ -1,8 +1,4 @@
 import type { NavColumn } from "../types";
-import { solutions } from "./solutions";
-import { products, productCategories } from "./products";
-import { segments } from "./segments";
-import { contentCategories } from "./content";
 
 export const locations = [
   {
@@ -31,101 +27,47 @@ export const site = {
 };
 
 export const navItems = [
-  { label: "SOLUÇÕES", href: "/solucoes", key: "solucoes" as const },
-  { label: "PRODUTOS", href: "/produtos", key: "produtos" as const },
-  { label: "ENGENHARIA", href: "/engenharia", key: "engenharia" as const },
-  { label: "SEGMENTOS", href: "/segmentos", key: "segmentos" as const },
-  { label: "CONTEÚDO", href: "/conteudo", key: "conteudo" as const },
   { label: "EMPRESA", href: "/empresa", key: "empresa" as const },
+  { label: "PRODUTOS", href: "/produtos", key: "produtos" as const },
+  { label: "NEWS", href: "/news", key: "news" as const },
+  { label: "CATÁLOGOS", href: "/catalogos", key: "catalogos" as const },
+  { label: "FALE CONOSCO", href: "/contato", key: "contato" as const },
 ];
 
-export const megaColumns: Record<string, NavColumn[]> = {
-  solucoes: [
-    {
-      title: "Soluções por problema",
-      href: "/solucoes",
-      items: solutions.map((item) => ({
-        label: item.shortTitle,
-        href: `/solucoes/${item.slug}`,
-      })),
-    },
-  ],
-  produtos: [
-    {
-      title: "Categorias",
-      href: "/produtos",
-      items: productCategories.map((label) => ({
-        label,
-        href: `/produtos?categoria=${encodeURIComponent(label)}`,
-      })),
-    },
-    {
-      title: "Destaques",
-      href: "/produtos",
-      items: products.slice(0, 6).map((item) => ({
-        label: `${item.name} ${item.series}`,
-        href: `/produtos/${item.slug}`,
-      })),
-    },
-  ],
-  engenharia: [
-    {
-      title: "Serviços de engenharia",
-      href: "/engenharia",
-      items: [
-        { label: "Dimensionamento", href: "/engenharia#dimensionamento" },
-        { label: "Especificação", href: "/engenharia#especificacao" },
-        { label: "Desenvolvimento", href: "/engenharia#desenvolvimento" },
-        { label: "Testes", href: "/engenharia#testes" },
-        { label: "Suporte técnico", href: "/engenharia#suporte-tecnico" },
-        { label: "Manutenção", href: "/manutencao" },
-      ],
-    },
-  ],
-  segmentos: [
-    {
-      title: "Indústrias",
-      href: "/segmentos",
-      items: segments.map((item) => ({
-        label: item.name,
-        href: `/segmentos/${item.slug}`,
-      })),
-    },
-  ],
-  conteudo: [
-    {
-      title: "Biblioteca técnica",
-      href: "/conteudo",
-      items: contentCategories.map((item) => ({
-        label: item.label,
-        href: `/conteudo?categoria=${item.slug}`,
-      })),
-    },
-  ],
+/** Páginas do submenu "Empresa". Novas páginas entram aqui. */
+export const companyLinks = [
+  { label: "Quem Somos", href: "/empresa" },
+  { label: "Sustentabilidade", href: "/empresa/sustentabilidade" },
+  { label: "Associações e Entidades", href: "/empresa/associacoes-e-entidades" },
+  { label: "Governança & Integridade", href: "/empresa/governanca-e-integridade" },
+  { label: "Política de Privacidade", href: "/empresa/politica-de-privacidade" },
+  { label: "Oportunidade de Emprego", href: "/empresa/oportunidade-de-emprego" },
+];
+
+/** Páginas do submenu "Catálogos". */
+export const catalogLinks = [
+  { label: "Fabricantes", href: "/catalogos/fabricantes" },
+  { label: "Magral", href: "/catalogos/magral" },
+];
+
+/** Divisões exibidas ao clicar em "Produtos" no menu. */
+export const productLinks = [
+  { label: "Divisão Motion Control", prefix: "Divisão", name: "Motion Control", href: "/produtos?divisao=motion", color: "#A3161F" },
+  { label: "Divisão Fluid Control", prefix: "Divisão", name: "Fluid Control", href: "/produtos?divisao=fluid", color: "#0B6B3A" },
+];
+/** Itens do menu principal que abrem um submenu simples (sem mega menu). */
+export const dropdownLinks: Record<string, { label: string; href: string }[]> = {
+  empresa: companyLinks,
+  catalogos: catalogLinks,
 };
 
-export const megaHelp = [
-  {
-    title: "Falar com especialista",
-    text: "Precisa de ajuda?",
-    href: "/contato",
-  },
-  {
-    title: "Manutenção e reparo",
-    text: "Seu equipamento parou?",
-    href: "/manutencao",
-  },
-  {
-    title: "Peças e reposição",
-    text: "Precisa de um componente?",
-    href: "/pecas",
-  },
-  {
-    title: "Enviar documento",
-    text: "Desenho, foto ou especificação",
-    href: "/contato",
-  },
-];
+export const megaColumns: Record<string, NavColumn[]> = {
+  empresa: [{ title: "Empresa", href: "/empresa", items: companyLinks }],
+  catalogos: [{ title: "Catálogos", href: "/catalogos/magral", items: catalogLinks }],
+  produtos: [{ title: "Produtos", href: "/produtos", items: productLinks.map(({ label, href }) => ({ label, href })) }],
+};
+
+
 
 export const trustItems = [
   { title: "+25 anos", text: "de experiência" },
@@ -157,3 +99,5 @@ export const differentiators = [
     text: "Canal direto com equipe técnica para cotação, manutenção, peças e suporte.",
   },
 ];
+
+

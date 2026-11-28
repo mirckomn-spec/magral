@@ -1,15 +1,12 @@
-import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ProductCard } from "@/components/cards/ProductCard";
-import { ContentCard } from "@/components/cards/ContentCard";
+import { getCategoryHref } from "@/lib/data/categories";
 import { getProduct } from "@/lib/data/products";
-import { getContent } from "@/lib/data/content";
 import type { Solution } from "@/lib/types";
 
 export function SolutionPageTemplate({ solution }: { solution: Solution }) {
   const relatedProducts = solution.relatedProducts.map(getProduct).filter(Boolean);
-  const relatedContent = solution.relatedContent.map(getContent).filter(Boolean);
 
   return (
     <article className="bg-[#f6f8fb]">
@@ -49,7 +46,7 @@ export function SolutionPageTemplate({ solution }: { solution: Solution }) {
                   product ? (
                     <ProductCard
                       key={product.slug}
-                      href={`/produtos/${product.slug}`}
+                      href={getCategoryHref(product.category)}
                       name={product.name}
                       series={product.series}
                       excerpt={product.excerpt}
@@ -70,23 +67,6 @@ export function SolutionPageTemplate({ solution }: { solution: Solution }) {
                 ))}
               </div>
             </section>
-            <section>
-              <h2 className="text-2xl font-semibold text-navy">6. Conteúdo relacionado</h2>
-              <div className="mt-5 grid gap-5 md:grid-cols-2">
-                {relatedContent.map((item) =>
-                  item ? (
-                    <ContentCard
-                      key={item.slug}
-                      href={`/conteudo/${item.slug}`}
-                      title={item.title}
-                      excerpt={item.excerpt}
-                      image={item.image}
-                      category={item.category}
-                    />
-                  ) : null,
-                )}
-              </div>
-            </section>
           </div>
           <aside className="h-fit rounded-xl border border-line bg-white p-6 shadow-card lg:sticky lg:top-24">
             <p className="text-sm font-semibold text-navy">Fale com um especialista</p>
@@ -96,9 +76,6 @@ export function SolutionPageTemplate({ solution }: { solution: Solution }) {
             <div className="mt-5">
               <ContactForm submitLabel="Falar com especialista" />
             </div>
-            <Link href="/pecas" className="mt-4 block text-sm text-accent">
-              Precisa de peça ou reposição? →
-            </Link>
           </aside>
         </div>
       </div>

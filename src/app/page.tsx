@@ -3,7 +3,6 @@ import { DifferentialsSection } from "@/components/home/DifferentialsSection";
 import { DivisionsSection } from "@/components/home/DivisionsSection";
 import { HelpSection } from "@/components/home/HelpSection";
 import { Hero } from "@/components/home/Hero";
-import { SegmentsSection } from "@/components/home/SegmentsSection";
 import { TrustBar } from "@/components/home/TrustBar";
 
 export const metadata: Metadata = {
@@ -19,7 +18,6 @@ export default function HomePage() {
       <DivisionsSection />
       <TrustBar />
       <HelpSection />
-      <SegmentsSection />
       <DifferentialsSection />
     </>
   );

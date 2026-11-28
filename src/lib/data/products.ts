@@ -5,7 +5,7 @@ export const products: Product[] = [
     slug: "amortecedor-hidraulico-serie-ma",
     name: "Amortecedor Hidráulico",
     series: "Série MA",
-    category: "Amortecedores",
+    category: "Amortecedor de impacto",
     excerpt:
       "Alta capacidade de absorção de impacto com desaceleração controlada e longa vida útil.",
     description:
@@ -49,7 +49,7 @@ export const products: Product[] = [
     slug: "isoladores-de-vibracao",
     name: "Isoladores de Vibração",
     series: "Série IV",
-    category: "Isoladores",
+    category: "Isoladores de vibração",
     excerpt: "Isolamento de máquinas, bases e estruturas para reduzir transmissão de vibração e ruído.",
     description:
       "Isoladores projetados para desacoplar a máquina da fundação, atenuando frequências críticas e protegendo estruturas, instrumentos e o ambiente de trabalho.",
@@ -80,7 +80,7 @@ export const products: Product[] = [
     slug: "acumuladores",
     name: "Acumuladores Hidráulicos",
     series: "Série AH",
-    category: "Acumuladores",
+    category: "Acumuladores hidráulicos",
     excerpt: "Armazenamento de energia, amortecimento de pulsação e compensação de volume em circuitos hidráulicos.",
     description:
       "Acumuladores para estabilizar pressão, absorver picos e garantir reserva de energia em sistemas hidráulicos industriais e de processo.",
@@ -111,7 +111,7 @@ export const products: Product[] = [
     slug: "mangueiras",
     name: "Mangueiras Industriais",
     series: "Série MG",
-    category: "Mangueiras",
+    category: "Equipamentos customizados e peças especiais",
     excerpt: "Mangueiras e conjuntos para hidráulica, processo e alta pressão, com montagem e rastreabilidade.",
     description:
       "Conjuntos de mangueira especificados para fluido, pressão, temperatura e raio de curvatura da aplicação, com opções de conexão e identificação.",
@@ -140,7 +140,7 @@ export const products: Product[] = [
     slug: "juntas",
     name: "Juntas e Vedações",
     series: "Série JT",
-    category: "Juntas",
+    category: "Componentes técnicos de borracha",
     excerpt: "Vedação para flanges, equipamentos e ambientes agressivos, com seleção de material por fluido e temperatura.",
     description:
       "Juntas industriais para manter a integridade do sistema, evitando vazamentos e contaminantes em flanges e conexões críticas.",
@@ -168,7 +168,7 @@ export const products: Product[] = [
     slug: "valvulas",
     name: "Válvulas Industriais",
     series: "Série VL",
-    category: "Válvulas",
+    category: "Válvulas para alta pressão",
     excerpt: "Controle de fluxo, pressão e segurança em circuitos hidráulicos e de processo.",
     description:
       "Válvulas para regulagem, alívio e direcionamento, especificadas conforme o regime do sistema e a criticidade da aplicação.",
@@ -194,14 +194,93 @@ export const products: Product[] = [
   },
 ];
 
-export const productCategories = [
-  "Amortecedores",
-  "Acumuladores",
-  "Isoladores",
-  "Mangueiras",
-  "Juntas",
-  "Válvulas",
+export type ProductDivision = {
+  id: "motion" | "fluid";
+  name: string;
+  catalogTitle: string;
+  categories: string[];
+};
+
+export const productDivisions: ProductDivision[] = [
+  {
+    id: "motion",
+    name: "Motion Control",
+    catalogTitle: "Catálogo de Motion Control",
+    categories: [
+      "Amortecedor de impacto",
+      "Amortecedor a gás",
+      "Componentes para aplicações sub-sea",
+      "Componentes técnicos de borracha",
+      "Controle de velocidade linear",
+      "Controle de velocidade rotativo",
+      "Isoladores de vibração wire rope",
+      "Isoladores de vibração",
+      "Molas pneumáticas",
+      "Produtos pneumáticos",
+      "Stab-O-Shock",
+      "Suporte nivelador articulado",
+      "Atuadores - guias - pinças",
+      "Aplicações militares",
+    ],
+  },
+  {
+    id: "fluid",
+    name: "Fluid Control",
+    catalogTitle: "Catálogo de Fluid Control",
+    categories: [
+      "Acessórios para alta pressão",
+      "Acumuladores hidráulicos",
+      "Amplificadores de pressão / ar comprimido",
+      "Bombas hidropneumáticas",
+      "Bombas manuais e elétricas",
+      "Booster para gás",
+      "Equipamentos customizados e peças especiais",
+      "Separador de ar e tanque de expansão térmica",
+      "Trocadores de calor",
+      "Unidade de potência hidráulica",
+      "Unidade de potência pneumática",
+      "Válvulas para alta pressão",
+      "Produtos para instrumentação e processos",
+    ],
+  },
 ];
+
+export const categoryImages: Record<string, string> = {
+  "Amortecedor de impacto": "/categorias/motion/amortecedor-de-impacto.jpg",
+  "Amortecedor a gás": "/categorias/motion/amortecedor-a-gas.jpg",
+  "Componentes para aplicações sub-sea": "/categorias/motion/componentes-sub-sea.jpg",
+  "Componentes técnicos de borracha": "/categorias/motion/componentes-tecnicos-de-borracha.jpg",
+  "Controle de velocidade linear": "/categorias/motion/controle-de-velocidade-linear.jpg",
+  "Controle de velocidade rotativo": "/categorias/motion/controle-de-velocidade-rotativo.jpg",
+  "Isoladores de vibração wire rope": "/categorias/motion/isoladores-wire-rope.jpg",
+  "Isoladores de vibração": "/categorias/motion/isoladores-de-vibracao.jpg",
+  "Molas pneumáticas": "/categorias/motion/molas-pneumaticas.jpg",
+  "Produtos pneumáticos": "/categorias/motion/produtos-pneumaticos.jpg",
+  "Stab-O-Shock": "/categorias/motion/stab-o-shock.jpg",
+  "Suporte nivelador articulado": "/categorias/motion/suporte-nivelador-articulado.jpg",
+  "Atuadores - guias - pinças": "/categorias/motion/atuadores-guias-pincas.jpg",
+  "Aplicações militares": "/categorias/motion/aplicacoes-militares.jpg",
+
+  "Acessórios para alta pressão": "/categorias/fluid/acessorios-alta-pressao.jpg",
+  "Acumuladores hidráulicos": "/categorias/fluid/acumuladores-hidraulicos.jpg",
+  "Amplificadores de pressão / ar comprimido": "/categorias/fluid/amplificadores-de-pressao.jpg",
+  "Bombas hidropneumáticas": "/categorias/fluid/bombas-hidropneumaticas.jpg",
+  "Bombas manuais e elétricas": "/categorias/fluid/bombas-manuais-e-eletricas.jpg",
+  "Booster para gás": "/categorias/fluid/booster-para-gas.jpg",
+  "Equipamentos customizados e peças especiais": "/categorias/fluid/equipamentos-customizados.jpg",
+  "Separador de ar e tanque de expansão térmica": "/categorias/fluid/separador-de-ar-e-tanque-de-expansao.jpg",
+  "Trocadores de calor": "/categorias/fluid/trocadores-de-calor.jpg",
+  "Unidade de potência hidráulica": "/categorias/fluid/unidade-de-potencia-hidraulica.jpg",
+  "Unidade de potência pneumática": "/categorias/fluid/unidade-de-potencia-pneumatica.jpg",
+  "Válvulas para alta pressão": "/categorias/fluid/valvulas-alta-pressao.jpg",
+  "Produtos para instrumentação e processos": "/categorias/fluid/instrumentacao-e-processos.jpg",
+};
+
+export const productCategories = productDivisions.flatMap((division) => division.categories);
+
+export function getDivisionByCategory(category: string) {
+  return productDivisions.find((division) => division.categories.includes(category));
+}
 
 export function getProduct(slug: string) {
   return products.find((item) => item.slug === slug);

@@ -1,28 +1,28 @@
 import type { Metadata } from "next";
 import { ProductCatalog } from "@/components/products/ProductCatalog";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 
 export const metadata: Metadata = {
   title: "Produtos",
-  description: "Amortecedores, acumuladores, isoladores, mangueiras, juntas e válvulas para aplicações industriais.",
+  description:
+    "Catálogos de Motion Control e Fluid Control: amortecedores, isoladores, acumuladores, bombas, válvulas e unidades de potência.",
 };
 
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ categoria?: string }>;
+  searchParams: Promise<{ categoria?: string; divisao?: string }>;
 }) {
-  const { categoria = "" } = await searchParams;
+  const { categoria = "", divisao = "" } = await searchParams;
   return (
-    <section className="bg-[#f6f8fb] py-16">
+    <section className="bg-white py-14">
       <div className="container-site">
-        <SectionTitle
-          align="left"
-          title="Catálogo de produtos"
-          text="Selecione a categoria ou vá direto ao produto. A equipe técnica apoia o dimensionamento."
-        />
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Produtos</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-navy md:text-5xl">Catálogo de produtos</h1>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-slate">
+          Escolha a divisão e abra a categoria. A equipe técnica apoia o dimensionamento.
+        </p>
         <div className="mt-10">
-          <ProductCatalog initialCategory={categoria} />
+          <ProductCatalog key={`${divisao}|${categoria}`} initialCategory={categoria} initialDivision={divisao} />
         </div>
       </div>
     </section>

@@ -23,7 +23,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative isolate -mt-[92px] min-h-[760px] overflow-hidden bg-navy text-white">
+    <section className="relative isolate min-h-[760px] overflow-hidden bg-navy text-white">
       {slides.map((src, slideIndex) => (
         <div
           key={src}

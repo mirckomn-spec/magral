@@ -1,20 +1,17 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, Search, X } from "lucide-react";
-import { megaColumns, megaHelp, navItems } from "@/lib/data/site";
-import { MegaMenu } from "./MegaMenu";
-import { SearchModal } from "@/components/search/SearchModal";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { dropdownLinks, megaColumns, navItems, productLinks } from "@/lib/data/site";
 
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
 
   const isHome = pathname === "/";
@@ -35,59 +32,89 @@ export function Header() {
   return (
     <>
       <header
-        className={`relative sticky top-0 z-50 transition duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${
           solid ? "bg-navy text-white shadow-[0_8px_30px_rgba(0,0,0,0.18)]" : "bg-transparent text-white"
         }`}
         onMouseLeave={() => setActiveMenu(null)}
       >
         <div className="container-wide flex h-[92px] items-center justify-between gap-6">
-          <Link href="/" className={`relative flex shrink-0 items-center ${isHome ? "translate-y-[1cm]" : ""}`}>
+          <Link href="/" className="flex h-full shrink-0 items-center">
             <Image
               src="/logo.png"
               alt="MAGRAL Hidráulica e Pneumática"
               width={280}
               height={80}
-              className="h-16 w-auto bg-transparent brightness-0 invert sm:h-[72px]"
+              className="h-14 w-auto max-w-[220px] bg-transparent object-contain brightness-0 invert sm:h-16 sm:max-w-[260px]"
               priority
             />
           </Link>
 
           <nav className="hidden items-center gap-1 xl:flex">
             {navItems.map((item) => {
-              const hasMega = item.key !== "empresa";
+              const isProducts = item.key === "produtos";
+              const submenu = dropdownLinks[item.key];
+              const hasDropdown = Boolean(submenu);
+              const linkClass = `rounded-md px-3 py-2 text-[12px] font-semibold tracking-[0.12em] transition hover:text-accent ${
+                pathname.startsWith(item.href) ? "text-accent" : ""
+              }`;
               return (
                 <div
                   key={item.key}
-                  onMouseEnter={() => setActiveMenu(hasMega ? item.key : null)}
+                  className="relative"
+                  onMouseEnter={() => setActiveMenu(isProducts || hasDropdown ? item.key : null)}
                 >
                   <Link
                     href={item.href}
-                    className={`rounded-md px-3 py-2 text-[12px] font-semibold tracking-[0.12em] transition hover:text-accent ${
-                      pathname.startsWith(item.href) ? "text-accent" : ""
-                    }`}
+                    aria-expanded={isProducts || hasDropdown ? activeMenu === item.key : undefined}
+                    aria-haspopup={isProducts || hasDropdown ? "true" : undefined}
+                    className={linkClass}
                   >
                     {item.label}
                   </Link>
+                  {isProducts && activeMenu === "produtos" ? (
+                    <div className="absolute left-0 top-full w-60 pt-7">
+                      <ul className="animate-fade-up space-y-px overflow-hidden rounded-b-md shadow-menu">
+                        {productLinks.map((link) => (
+                          <li key={link.href}>
+                            <Link
+                              href={link.href}
+                              onClick={() => setActiveMenu(null)}
+                              style={{ backgroundColor: link.color }}
+                              className="block px-5 py-3 text-white transition hover:brightness-110"
+                            >
+                              <span className="block text-[11px] font-medium leading-4 text-white/80">{link.prefix}</span>
+                              <span className="block text-base font-semibold leading-5">{link.name}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                  {hasDropdown && activeMenu === item.key ? (
+                    <div className="absolute left-0 top-full w-64 pt-7">
+                      <ul className="animate-fade-up overflow-hidden rounded-b-xl border-t-2 border-accent bg-navy shadow-menu">
+                        {submenu.map((link) => (
+                          <li key={link.href} className="border-b border-white/10 last:border-b-0">
+                            <Link
+                              href={link.href}
+                              onClick={() => setActiveMenu(null)}
+                              className={`block px-5 py-3 text-sm font-semibold tracking-normal transition hover:bg-white/10 hover:text-accent ${
+                                pathname === link.href ? "text-accent" : "text-white"
+                              }`}
+                            >
+                              {link.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
                 </div>
               );
             })}
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
-              href="/contato"
-              className="hidden rounded-md bg-accent px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-accent-dark md:inline-flex"
-            >
-              Fale com a MAGRAL
-            </Link>
-            <button
-              type="button"
-              aria-label="Abrir busca"
-              onClick={() => setSearchOpen(true)}
-              className="rounded-md p-2 hover:bg-white/10"
-            >
-              <Search size={18} />
-            </button>
             <button
               type="button"
               className="rounded-md p-2 xl:hidden"
@@ -99,19 +126,22 @@ export function Header() {
           </div>
         </div>
 
-        <div className="hidden xl:block">
-          {activeMenu && activeMenu !== "empresa" ? (
-            <div className="absolute inset-x-0 top-full">
-              <MegaMenu active={activeMenu} onNavigate={() => setActiveMenu(null)} />
-            </div>
-          ) : null}
-        </div>
-
         {mobileOpen ? (
           <div className="max-h-[calc(100vh-92px)] overflow-y-auto border-t border-white/10 bg-navy xl:hidden">
             {navItems.map((item) => {
               const columns = megaColumns[item.key] ?? [];
               const open = openAccordion === item.key;
+              if (!columns.length) {
+                return (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    className="block border-b border-white/10 px-5 py-4 text-sm font-semibold tracking-[0.12em]"
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
               return (
                 <div key={item.key} className="border-b border-white/10">
                   <button
@@ -139,17 +169,11 @@ export function Header() {
                 </div>
               );
             })}
-            <div className="grid gap-2 p-5">
-              {megaHelp.map((item) => (
-                <Link key={item.title} href={item.href} className="rounded-md bg-white/5 px-4 py-3 text-sm">
-                  {item.title}
-                </Link>
-              ))}
-            </div>
           </div>
         ) : null}
       </header>
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {isHome ? null : <div className="h-[92px]" aria-hidden />}
     </>
   );
 }
+

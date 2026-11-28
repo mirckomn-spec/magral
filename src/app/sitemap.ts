@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
-import { contents } from "@/lib/data/content";
-import { products } from "@/lib/data/products";
-import { segments } from "@/lib/data/segments";
+import { categoryPages } from "@/lib/data/categories";
+import { events } from "@/lib/data/events";
 import { solutions } from "@/lib/data/solutions";
 import { siteUrl } from "@/lib/site-url";
 
@@ -11,13 +10,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/solucoes",
     "/produtos",
     "/engenharia",
-    "/segmentos",
-    "/conteudo",
     "/empresa",
+    "/empresa/sustentabilidade",
+    "/empresa/associacoes-e-entidades",
+    "/empresa/governanca-e-integridade",
+    "/empresa/politica-de-privacidade",
+    "/empresa/oportunidade-de-emprego",
+    "/news",
+    "/catalogos/magral",
+    "/catalogos/fabricantes",
     "/contato",
-    "/manutencao",
-    "/pecas",
-    "/busca",
   ].map((path) => ({
     url: `${siteUrl}${path || "/"}`,
     lastModified: new Date(),
@@ -25,9 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const dynamicRoutes = [
     ...solutions.map((item) => `/solucoes/${item.slug}`),
-    ...products.map((item) => `/produtos/${item.slug}`),
-    ...segments.map((item) => `/segmentos/${item.slug}`),
-    ...contents.map((item) => `/conteudo/${item.slug}`),
+    ...categoryPages.map((item) => `/produtos/categoria/${item.slug}`),
+    ...categoryPages.flatMap((page) =>
+      page.models
+        .filter((model) => model.slug && model.details)
+        .map((model) => `/produtos/categoria/${page.slug}/${model.slug}`),
+    ),
+    ...events.map((item) => `/news/${item.slug}`),
   ].map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: new Date(),

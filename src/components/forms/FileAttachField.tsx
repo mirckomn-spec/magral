@@ -10,6 +10,8 @@ export function FileAttachField({
   files: File[];
   onChange: (files: File[]) => void;
 }) {
+  const maxFiles = 5;
+  const maxBytes = 8 * 1024 * 1024;
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [accept, setAccept] = useState("image/*");
@@ -49,7 +51,8 @@ export function FileAttachField({
           multiple
           className="file-gallery-input"
           onChange={(event) => {
-            onChange(Array.from(event.currentTarget.files ?? []));
+            const picked = Array.from(event.currentTarget.files ?? []).filter((file) => file.size > 0 && file.size <= maxBytes);
+            onChange(picked.slice(0, maxFiles));
           }}
         />
         <div className="pointer-events-none flex min-h-12 items-center gap-3 px-4 py-3 text-sm text-navy">
@@ -62,7 +65,7 @@ export function FileAttachField({
         </div>
       </div>
       <p className="text-xs leading-5 text-slate">
-        No celular, o botão abre a galeria para você escolher a foto do equipamento, peça ou desenho.
+        Até 5 arquivos, de no máximo 8 MB cada. No celular, o botão abre a galeria.
       </p>
       {previews.length > 0 ? (
         <ul className="grid gap-2">
