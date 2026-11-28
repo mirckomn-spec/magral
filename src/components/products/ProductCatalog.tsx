@@ -7,6 +7,23 @@ import { ProductCard } from "@/components/cards/ProductCard";
 import { getCategoryHref, getCategoryPageByName } from "@/lib/data/categories";
 import { categoryImages, getDivisionByCategory, productDivisions, products } from "@/lib/data/products";
 
+const divisionMarks = {
+  motion: {
+    logo: "/logoMotion.png",
+    width: 223,
+    height: 75,
+    color: "#A3161F",
+    text: "Automação, movimento e amortecimento",
+  },
+  fluid: {
+    logo: "/logoFluid.png",
+    width: 163,
+    height: 75,
+    color: "#0B6B3A",
+    text: "Hidráulica, pneumática e alta pressão",
+  },
+} as const;
+
 export function ProductCatalog({
   initialCategory = "",
   initialDivision = "",
@@ -38,27 +55,55 @@ export function ProductCatalog({
 
   return (
     <div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {productDivisions.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => {
-              setDivisionId(item.id);
-              setCategory("");
-            }}
-            className={`rounded-xl border px-5 py-4 text-left transition ${
-              item.id === division.id
-                ? "border-navy bg-navy text-white"
-                : "border-line bg-white text-navy hover:border-accent/40"
-            }`}
-          >
-            <span className="block text-base font-semibold">{item.catalogTitle}</span>
-            <span className={`text-xs ${item.id === division.id ? "text-white/70" : "text-slate"}`}>
-              {item.categories.length} categorias
-            </span>
-          </button>
-        ))}
+      <div className="grid gap-4 sm:grid-cols-2">
+        {productDivisions.map((item) => {
+          const mark = divisionMarks[item.id];
+          const selected = item.id === division.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => {
+                setDivisionId(item.id);
+                setCategory("");
+              }}
+              className={`flex items-center gap-5 rounded-xl border bg-white px-5 py-5 text-left shadow-card transition ${
+                selected ? "shadow-lg" : "border-line hover:-translate-y-0.5 hover:shadow-lg"
+              }`}
+              style={
+                selected
+                  ? { borderColor: mark.color, boxShadow: `inset 0 4px 0 ${mark.color}, 0 12px 30px rgba(7,17,31,0.08)` }
+                  : undefined
+              }
+            >
+              <span
+                role="img"
+                aria-label={item.name}
+                className="block h-12 shrink-0 sm:h-14"
+                style={{
+                  aspectRatio: `${mark.width} / ${mark.height}`,
+                  backgroundColor: mark.color,
+                  WebkitMaskImage: `url(${mark.logo})`,
+                  maskImage: `url(${mark.logo})`,
+                  WebkitMaskRepeat: "no-repeat",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskSize: "contain",
+                  maskSize: "contain",
+                  WebkitMaskPosition: "center",
+                  maskPosition: "center",
+                }}
+              />
+              <span className="min-w-0">
+                <span className="block text-base font-semibold text-navy sm:text-lg">{item.catalogTitle}</span>
+                <span className="mt-1 block text-sm text-slate">{mark.text}</span>
+                <span className="mt-2 block text-xs font-medium" style={{ color: mark.color }}>
+                  {item.categories.length} categorias
+                </span>
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {division.categories.some((item) => !getCategoryPageByName(item)) ? (
@@ -80,26 +125,27 @@ export function ProductCatalog({
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {division.categories.map((item) => {
             const cardClass =
-              "group overflow-hidden rounded-xl border border-line bg-white text-left shadow-card transition hover:border-accent/40";
+              "group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-lg";
             const content = (
               <>
-                <div className="relative h-44 overflow-hidden bg-white">
+                <div className="relative h-44 overflow-hidden bg-mist">
                   {categoryImages[item] ? (
                     <Image
                       src={categoryImages[item]}
-                      alt={item}
+                      alt=""
                       fill
-                      className="object-contain p-3 transition duration-500 group-hover:scale-105"
+                      className="object-contain p-4"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center bg-mist text-xs font-semibold uppercase tracking-[0.16em] text-slate">
+                    <div className="flex h-full items-center justify-center text-xs font-semibold text-slate">
                       Imagem em breve
                     </div>
                   )}
                 </div>
-                <div className="border-t border-line p-4">
-                  <h3 className="text-sm font-semibold text-navy">{item}</h3>
+                <div className="flex flex-1 flex-col justify-between gap-3 border-t border-line p-4">
+                  <h3 className="text-sm font-semibold leading-5 text-navy">{item}</h3>
+                  <span className="text-xs font-semibold text-accent">Ver categoria</span>
                 </div>
               </>
             );

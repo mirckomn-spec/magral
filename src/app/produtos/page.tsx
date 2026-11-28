@@ -14,7 +14,7 @@ export default async function ProductsPage({
 }) {
   const { categoria = "", divisao = "" } = await searchParams;
   return (
-    <section className="bg-white py-14">
+    <section className="catalog-surface py-16">
       <div className="container-site">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Produtos</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-navy md:text-5xl">Catálogo de produtos</h1>
