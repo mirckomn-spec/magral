@@ -57,6 +57,7 @@ export function Header() {
               const current =
                 pathname.startsWith(item.href) ||
                 (item.key === "biblioteca" && pathname.startsWith("/news"));
+              const label = isHome && item.key === "biblioteca" ? "BIBLIOTÉCNICA" : item.label;
               const linkClass = `rounded-md px-3 py-2 text-[12px] font-semibold tracking-[0.12em] transition hover:text-accent ${
                 current ? "text-accent" : ""
               }`;
@@ -72,7 +73,7 @@ export function Header() {
                     aria-haspopup={isProducts || hasDropdown ? "true" : undefined}
                     className={linkClass}
                   >
-                    {item.label}
+                    {label}
                   </Link>
                   {isProducts && activeMenu === "produtos" ? (
                     <div className="absolute left-0 top-full w-60 pt-7">
@@ -134,6 +135,7 @@ export function Header() {
             {navItems.map((item) => {
               const columns = megaColumns[item.key] ?? [];
               const open = openAccordion === item.key;
+              const label = isHome && item.key === "biblioteca" ? "BIBLIOTÉCNICA" : item.label;
               if (!columns.length) {
                 return (
                   <Link
@@ -141,7 +143,7 @@ export function Header() {
                     href={item.href}
                     className="block border-b border-white/10 px-5 py-4 text-sm font-semibold tracking-[0.12em]"
                   >
-                    {item.label}
+                    {label}
                   </Link>
                 );
               }
@@ -152,7 +154,7 @@ export function Header() {
                     className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-semibold tracking-[0.12em]"
                     onClick={() => setOpenAccordion(open ? null : item.key)}
                   >
-                    {item.label}
+                    {label}
                     {columns.length ? <ChevronDown size={16} className={open ? "rotate-180" : ""} /> : null}
                   </button>
                   {open ? (
