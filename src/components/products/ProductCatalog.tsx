@@ -128,7 +128,7 @@ export function ProductCatalog({
               "group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-lg";
             const content = (
               <>
-                <div className="relative h-44 overflow-hidden bg-mist">
+                <div className="relative h-44 overflow-hidden bg-white">
                   {categoryImages[item] ? (
                     <Image
                       src={categoryImages[item]}

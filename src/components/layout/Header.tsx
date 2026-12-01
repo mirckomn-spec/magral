@@ -54,8 +54,11 @@ export function Header() {
               const isProducts = item.key === "produtos";
               const submenu = dropdownLinks[item.key];
               const hasDropdown = Boolean(submenu);
+              const current =
+                pathname.startsWith(item.href) ||
+                (item.key === "biblioteca" && pathname.startsWith("/news"));
               const linkClass = `rounded-md px-3 py-2 text-[12px] font-semibold tracking-[0.12em] transition hover:text-accent ${
-                pathname.startsWith(item.href) ? "text-accent" : ""
+                current ? "text-accent" : ""
               }`;
               return (
                 <div

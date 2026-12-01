@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob: https://images.unsplash.com",
       "font-src 'self' data:",
       `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
-      "frame-src 'self' https://www.google.com",
+      "frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self' mailto:",

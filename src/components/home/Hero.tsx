@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 
 const slides = [
-  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2000&q=80",
+  "/hero/tecnico-industrial.jpg",
   "/hero/142847950316.jpg",
   "/hero/159153402786.jpg",
   "/hero/168370461259.jpg",
@@ -35,6 +35,10 @@ export function Hero() {
         />
       ))}
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,17,31,0.92)_8%,rgba(7,17,31,0.55)_58%,rgba(7,17,31,0.25)_100%)]" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy from-20% via-navy/50 to-transparent sm:h-52"
+      />
       <div className="container-wide relative flex min-h-[760px] flex-col justify-center py-28">
         <h1 className="max-w-3xl text-4xl font-semibold leading-[1.12] tracking-tight md:text-6xl">
           Engenharia e tecnologia para controlar movimento, pressão e fluidos na indústria.

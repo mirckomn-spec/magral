@@ -29,7 +29,7 @@ export const site = {
 export const navItems = [
   { label: "EMPRESA", href: "/empresa", key: "empresa" as const },
   { label: "PRODUTOS", href: "/produtos", key: "produtos" as const },
-  { label: "NEWS", href: "/news", key: "news" as const },
+  { label: "BIBLIOTECA", href: "/biblioteca", key: "biblioteca" as const },
   { label: "CATÁLOGOS", href: "/catalogos", key: "catalogos" as const },
   { label: "FALE CONOSCO", href: "/contato", key: "contato" as const },
 ];
@@ -55,15 +55,23 @@ export const productLinks = [
   { label: "Divisão Motion Control", prefix: "Divisão", name: "Motion Control", href: "/produtos?divisao=motion", color: "#A3161F" },
   { label: "Divisão Fluid Control", prefix: "Divisão", name: "Fluid Control", href: "/produtos?divisao=fluid", color: "#0B6B3A" },
 ];
+/** Páginas do submenu "Biblioteca". */
+export const libraryLinks = [
+  { label: "Eventos", href: "/news" },
+  { label: "Biblioteca", href: "/biblioteca" },
+];
+
 /** Itens do menu principal que abrem um submenu simples (sem mega menu). */
 export const dropdownLinks: Record<string, { label: string; href: string }[]> = {
   empresa: companyLinks,
   catalogos: catalogLinks,
+  biblioteca: libraryLinks,
 };
 
 export const megaColumns: Record<string, NavColumn[]> = {
   empresa: [{ title: "Empresa", href: "/empresa", items: companyLinks }],
   catalogos: [{ title: "Catálogos", href: "/catalogos/magral", items: catalogLinks }],
+  biblioteca: [{ title: "Biblioteca", href: "/biblioteca", items: libraryLinks }],
   produtos: [{ title: "Produtos", href: "/produtos", items: productLinks.map(({ label, href }) => ({ label, href })) }],
 };
 

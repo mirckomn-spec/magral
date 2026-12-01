@@ -37,7 +37,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Catálogos e news</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Catálogos e biblioteca</p>
           <ul className="mt-4 space-y-2.5 text-sm text-white/75">
             <li>
               <Link href="/produtos" className={linkClass}>
@@ -55,8 +55,13 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/biblioteca" className={linkClass}>
+                Biblioteca
+              </Link>
+            </li>
+            <li>
               <Link href="/news" className={linkClass}>
-                News | Eventos
+                Eventos
               </Link>
             </li>
             <li>
