@@ -4,8 +4,15 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { dropdownLinks, megaColumns, navItems, productLinks } from "@/lib/data/site";
+import { ChevronDown, Facebook, Instagram, Linkedin, Menu, X, Youtube } from "lucide-react";
+import { dropdownLinks, megaColumns, navItems, productLinks, socialLinks } from "@/lib/data/site";
+
+const socialIcons = {
+  Facebook,
+  Instagram,
+  LinkedIn: Linkedin,
+  YouTube: Youtube,
+} as const;
 
 export function Header() {
   const pathname = usePathname();
@@ -37,14 +44,14 @@ export function Header() {
         }`}
         onMouseLeave={() => setActiveMenu(null)}
       >
-        <div className="container-wide flex h-[92px] items-center justify-between gap-6">
+        <div className="container-wide flex h-[92px] items-center justify-between gap-3 sm:gap-6">
           <Link href="/" className="flex h-full shrink-0 items-center">
             <Image
               src="/logo.png"
               alt="MAGRAL Hidráulica e Pneumática"
               width={280}
               height={80}
-              className="h-14 w-auto max-w-[220px] bg-transparent object-contain brightness-0 invert sm:h-16 sm:max-w-[260px]"
+              className="h-12 w-auto max-w-[118px] bg-transparent object-contain brightness-0 invert min-[390px]:h-14 min-[390px]:max-w-[168px] sm:h-16 sm:max-w-[260px]"
               priority
             />
           </Link>
@@ -57,7 +64,7 @@ export function Header() {
               const current =
                 pathname.startsWith(item.href) ||
                 (item.key === "biblioteca" && pathname.startsWith("/news"));
-              const label = isHome && item.key === "biblioteca" ? "BIBLIOTÉCNICA" : item.label;
+              const label = item.key === "biblioteca" ? "BIBLIOTÉCNICA" : item.label;
               const linkClass = `rounded-md px-3 py-2 text-[12px] font-semibold tracking-[0.12em] transition hover:text-accent ${
                 current ? "text-accent" : ""
               }`;
@@ -118,7 +125,25 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
+            <ul className="flex items-center gap-1">
+              {socialLinks.map((item) => {
+                const Icon = socialIcons[item.label as keyof typeof socialIcons];
+                return (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/30 text-white transition hover:border-white hover:bg-white/10 sm:h-8 sm:w-8"
+                    >
+                      <Icon size={15} aria-hidden />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
             <button
               type="button"
               className="rounded-md p-2 xl:hidden"
@@ -135,7 +160,7 @@ export function Header() {
             {navItems.map((item) => {
               const columns = megaColumns[item.key] ?? [];
               const open = openAccordion === item.key;
-              const label = isHome && item.key === "biblioteca" ? "BIBLIOTÉCNICA" : item.label;
+              const label = item.key === "biblioteca" ? "BIBLIOTÉCNICA" : item.label;
               if (!columns.length) {
                 return (
                   <Link

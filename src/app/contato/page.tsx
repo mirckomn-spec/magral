@@ -1,20 +1,27 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Youtube } from "lucide-react";
 import { LocationMap } from "@/components/contact/LocationMap";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { locations, site } from "@/lib/data/site";
+import { locations, site, socialLinks } from "@/lib/data/site";
 
 export const metadata: Metadata = {
   title: "Fale com a MAGRAL",
   description: "Fale com a equipe técnica da MAGRAL por telefone, e-mail ou mensagem. Matriz em São Paulo e filial em Macaé.",
 };
 
+const socialIcons = {
+  Facebook,
+  Instagram,
+  LinkedIn: Linkedin,
+  YouTube: Youtube,
+} as const;
+
 const channels = [
   {
     label: "Telefone",
     value: site.phone,
-    href: `tel:+551120217202`,
+    href: `tel:${site.phone.replace(/[^\d+]/g, "")}`,
     icon: Phone,
   },
   {
@@ -56,6 +63,24 @@ export default function ContactPage() {
                       <span className="block text-xs text-white/50">{channel.label}</span>
                       <span className="mt-0.5 block text-sm font-medium">{channel.value}</span>
                     </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {socialLinks.map((item) => {
+              const Icon = socialIcons[item.label as keyof typeof socialIcons];
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-white/15 px-3 py-2 text-sm text-white/80 transition hover:border-white/40 hover:text-white"
+                  >
+                    <Icon size={16} aria-hidden />
+                    {item.label}
                   </a>
                 </li>
               );

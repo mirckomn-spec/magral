@@ -1,10 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { companyLinks, site } from "@/lib/data/site";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import { companyLinks, site, socialLinks } from "@/lib/data/site";
 import { NewsletterForm } from "./NewsletterForm";
 
 const linkClass = "transition hover:text-white";
+
+const socialIcons = {
+  Facebook,
+  Instagram,
+  LinkedIn: Linkedin,
+  YouTube: Youtube,
+} as const;
 
 export function Footer() {
   return (
@@ -76,7 +83,7 @@ export function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-white/75">
             <li className="flex items-start gap-2">
               <Phone size={16} className="mt-0.5 shrink-0 text-accent" />
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className={linkClass}>
+              <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className={linkClass}>
                 {site.phone}
               </a>
             </li>
@@ -90,6 +97,24 @@ export function Footer() {
               <MapPin size={16} className="mt-0.5 shrink-0 text-accent" />
               <span>{site.address}</span>
             </li>
+          </ul>
+          <ul className="mt-5 flex gap-2">
+            {socialLinks.map((item) => {
+              const Icon = socialIcons[item.label as keyof typeof socialIcons];
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.label}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-white hover:text-white"
+                  >
+                    <Icon size={16} aria-hidden />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
           <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Newsletter</p>
           <NewsletterForm />

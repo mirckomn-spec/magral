@@ -4,7 +4,7 @@ export const locations = [
   {
     title: "Matriz São Paulo/SP",
     address: "R. Ibitinga, 670 - Vila Bertioga - São Paulo - SP - CEP: 03186-020",
-    phones: "Pabx: +55 11 2021-7202 / Fax: +55 11 2021-7203",
+    phones: "Contato: +55 11 98585-2796 / Pabx: +55 11 2021-7202 / Fax: +55 11 2021-7203",
     mapQuery: "R. Ibitinga, 670, Vila Bertioga, São Paulo, SP, 03186-020",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=R.+Ibitinga,+670,+Vila+Bertioga,+S%C3%A3o+Paulo",
   },
@@ -19,12 +19,22 @@ export const locations = [
 
 export const site = {
   name: "MAGRAL",
-  phone: "+55 11 2021-7202",
+  phone: "+55 11 98585-2796",
   email: "magral@magral.com.br",
   address: locations[0].address,
-  whatsapp: "551120217202",
-  whatsappUrl: "https://wa.me/551120217202",
+  whatsapp: "5511985852796",
+  whatsappUrl: "https://wa.me/5511985852796",
 };
+
+export const socialLinks = [
+  { label: "Facebook", href: "https://www.facebook.com/magralhp/" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/explore/locations/476489874/magral-equipamentos-hidraulicos-e-pneumaticos-ltda",
+  },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/magral/?originalSubdomain=pt" },
+  { label: "YouTube", href: "https://www.youtube.com/channel/UC88faBG76aQWOf7pUuYeeEg" },
+];
 
 export const navItems = [
   { label: "EMPRESA", href: "/empresa", key: "empresa" as const },
